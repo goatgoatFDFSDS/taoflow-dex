@@ -1,0 +1,100 @@
+import { NFTCollection, NFTItem } from '@/types/nft';
+
+export const MOCK_COLLECTIONS: NFTCollection[] = [
+  {
+    address: '0x3abFa4d820878522Df211A884216242475183967',
+    name: 'TAOflow Pass',
+    description: 'The official TAOflow ecosystem pass. Holders receive zero bridge fees, trading bot access, and rewards boosts.',
+    image: '',
+    floorPrice: 2.5,
+    totalVolume: 1840,
+    itemCount: 1000,
+    ownerCount: 724,
+    verified: true,
+    category: 'utility',
+  },
+  {
+    address: '0x1111111111111111111111111111111111111111',
+    name: 'Bittensor Genesis',
+    description: 'The first generative art collection on Bittensor EVM. 10,000 unique AI-generated pieces.',
+    image: '',
+    floorPrice: 0.8,
+    totalVolume: 5200,
+    itemCount: 10000,
+    ownerCount: 3812,
+    verified: true,
+    category: 'art',
+  },
+  {
+    address: '0x2222222222222222222222222222222222222222',
+    name: 'Subnet Validators',
+    description: 'Dynamic NFTs representing subnet validator nodes. Earn yield from validation rewards.',
+    image: '',
+    floorPrice: 5.2,
+    totalVolume: 12400,
+    itemCount: 500,
+    ownerCount: 341,
+    verified: true,
+    category: 'utility',
+  },
+  {
+    address: '0x3333333333333333333333333333333333333333',
+    name: 'Neural Neurons',
+    description: 'Artistic representations of the Bittensor neural network. 3,333 unique neurons.',
+    image: '',
+    floorPrice: 0.35,
+    totalVolume: 980,
+    itemCount: 3333,
+    ownerCount: 1204,
+    verified: false,
+    category: 'art',
+  },
+  {
+    address: '0x4444444444444444444444444444444444444444',
+    name: 'TAO Miners',
+    description: 'Mining rigs represented as NFTs. Each NFT provides a boost to mining rewards.',
+    image: '',
+    floorPrice: 1.1,
+    totalVolume: 3600,
+    itemCount: 2048,
+    ownerCount: 892,
+    verified: true,
+    category: 'gaming',
+  },
+  {
+    address: '0x5555555555555555555555555555555555555555',
+    name: 'Decentralized Minds',
+    description: 'A collection celebrating the decentralized AI revolution. Philosophy meets blockchain.',
+    image: '',
+    floorPrice: 0.22,
+    totalVolume: 410,
+    itemCount: 5000,
+    ownerCount: 2100,
+    verified: false,
+    category: 'art',
+  },
+];
+
+export function getMockNFTs(collectionAddress: string, count = 20): NFTItem[] {
+  const collection = MOCK_COLLECTIONS.find(c => c.address === collectionAddress);
+  const name = collection?.name || 'NFT';
+
+  return Array.from({ length: count }, (_, i) => ({
+    tokenId: (i + 1).toString(),
+    collectionAddress,
+    collectionName: name,
+    name: `${name} #${i + 1}`,
+    description: collection?.description || '',
+    image: '',
+    owner: `0x${Math.random().toString(16).slice(2, 42).padStart(40, '0')}`,
+    listed: Math.random() > 0.6,
+    price: Math.random() > 0.6 ? parseFloat((Math.random() * 5 + 0.1).toFixed(3)) : undefined,
+    attributes: [
+      { trait_type: 'Rarity', value: ['Common', 'Uncommon', 'Rare', 'Epic', 'Legendary'][Math.floor(Math.random() * 5)] },
+      { trait_type: 'Level', value: Math.floor(Math.random() * 100 + 1).toString() },
+      { trait_type: 'Power', value: Math.floor(Math.random() * 1000).toString() },
+    ],
+    lastSalePrice: parseFloat((Math.random() * 3 + 0.1).toFixed(3)),
+    createdAt: Date.now() - Math.floor(Math.random() * 30 * 24 * 60 * 60 * 1000),
+  }));
+}
